@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: sans-serif; padding: 40px; background: #f0f2f5; }
+        
+        .stack-container {
+            position: relative;
+            height: 300px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .card {
+            width: 150px;
+            height: 150px;
+            position: absolute; /* Z-index only works on positioned elements! */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Red Card - Bottom by default */
+        .red {
+            background-color: #ff4757;
+            top: 50px;
+            left: 50px;
+            z-index: 1; 
+        }
+
+        /* Blue Card - Middle */
+        .blue {
+            background-color: #2f3542;
+            top: 100px;
+            left: 100px;
+            z-index: 2;
+        }
+
+        /* Green Card - Top */
+        .green {
+            background-color: #2ed573;
+            top: 150px;
+            left: 150px;
+            z-index: 3;
+        }
+
+        span { font-size: 12px; opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+    <h2>The Z-Index Stacking Lab</h2>
+    <p>Higher <strong>z-index</strong> numbers pull elements closer to you.</p>
+
+    <div class="stack-container">
+        <div class="card red">
+            Red Card
+            <span>z-index: 1</span>
+        </div>
+        
+        <div class="card blue">
+            Blue Card
+            <span>z-index: 2</span>
+        </div>
+        
+        <div class="card green">
+            Green Card
+            <span>z-index: 3</span>
+        </div>
+    </div>
+
+</body>
+</html>

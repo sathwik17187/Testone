@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* 1. BASE STYLES (Mobile First) */
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f2f5;
+            transition: background-color 0.3s ease;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr; /* One column on mobile */
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .status-light {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            background: #ff4757; /* Red for mobile */
+            color: white;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        /* 2. TABLET VIEW (Screens 600px and wider) */
+        @media (min-width: 600px) {
+            body { background-color: #e3f2fd; }
+            
+            .container {
+                grid-template-columns: repeat(2, 1fr); /* 2 columns */
+            }
+
+            .status-light { background: #3498db; } /* Blue for tablet */
+        }
+
+        /* 3. DESKTOP VIEW (Screens 1024px and wider) */
+        @media (min-width: 1024px) {
+            body { background-color: #e8f5e9; }
+
+            .container {
+                grid-template-columns: repeat(3, 1fr); /* 3 columns */
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            .status-light { background: #2ed573; } /* Green for desktop */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Responsive Dashboard</h1>
+    <p>Resize your browser window to see the layout and colors change!</p>
+
+    <div class="container">
+        <div class="card">
+            <div class="status-light">Current Mode</div>
+            <h3>Analytics</h3>
+            <p>Data visualization item.</p>
+        </div>
+        <div class="card">
+            <div class="status-light">Current Mode</div>
+            <h3>Revenue</h3>
+            <p>Financial overview item.</p>
+        </div>
+        <div class="card">
+            <div class="status-light">Current Mode</div>
+            <h3>Users</h3>
+            <p>Active community item.</p>
+        </div>
+    </div>
+
+</body>
+</html>

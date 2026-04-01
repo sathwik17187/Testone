@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: system-ui; margin: 20px; background: #f0f0f0; }
+
+        /* 1. THE GRID CONTAINER */
+        .grid-container {
+            display: grid;
+            
+            /* Create 3 columns: 200px, "1 fraction" (flexible), and 150px */
+            grid-template-columns: 200px 1fr 150px;
+            
+            /* Create 3 rows: automatic height, 400px tall, and automatic height */
+            grid-template-rows: auto 400px auto;
+            
+            /* The space between cells */
+            gap: 15px; 
+            
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* 2. THE GRID ITEMS */
+        .item {
+            padding: 20px;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Span across all 3 columns */
+        .header {
+            background-color: #1abc9c;
+            grid-column: 1 / span 3; 
+        }
+
+        /* Sidebar takes the first column of the second row */
+        .sidebar {
+            background-color: #3498db;
+            grid-column: 1;
+        }
+
+        /* Main content takes the middle column */
+        .main {
+            background-color: #9b59b6;
+            grid-column: 2;
+        }
+
+        /* Right Ads/Info takes the third column */
+        .right-bar {
+            background-color: #e67e22;
+            grid-column: 3;
+        }
+
+        /* Span across all 3 columns at the bottom */
+        .footer {
+            background-color: #34495e;
+            grid-column: 1 / 4;
+        }
+
+        /* Bonus: Centering content inside a grid cell is easy! */
+        .main p {
+            font-weight: normal;
+            font-size: 0.9em;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-container">
+        <header class="item header">Header (grid-column: 1 / span 3)</header>
+        
+        <aside class="item sidebar">Sidebar</aside>
+        
+        <main class="item main">
+            <div>
+                Main Content
+                <p>I'm flexible because I use 1fr!</p>
+            </div>
+        </main>
+        
+        <aside class="item right-bar">Ads</aside>
+        
+        <footer class="item footer">Footer (grid-column: 1 / 4)</footer>
+    </div>
+
+</body>
+</html>
